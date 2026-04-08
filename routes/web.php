@@ -4,10 +4,14 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BrokerController;
 use App\Http\Controllers\TradeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
 Route::get('/', fn() => redirect()->route('dashboard'))->name('home');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/whatsapp', [ContactController::class, 'whatsapp'])->name('whatsapp');
 
 // Protected routes (require authentication and email verification)
 Route::middleware(['auth', 'verified'])->group(function () {

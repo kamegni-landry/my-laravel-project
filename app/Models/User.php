@@ -27,6 +27,12 @@ class User extends Authenticatable
         'broker_connected',
         'currency',
         'timezone',
+        'api_key_encrypted',
+        'api_secret_encrypted',
+        'api_passphrase_encrypted',
+        'metaapi_token_encrypted',
+        'metaapi_account_id_encrypted',
+        'metaapi_sync_days',
     ];
 
     /**
@@ -62,6 +68,26 @@ class User extends Authenticatable
     }
 
     /**
+     * Get decrypted MetaApi token
+     */
+    public function getMetaapiToken(): ?string
+    {
+        return $this->metaapi_token_encrypted
+            ? decrypt($this->metaapi_token_encrypted)
+            : null;
+    }
+
+    /**
+     * Get decrypted MetaApi account ID
+     */
+    public function getMetaapiAccountId(): ?string
+    {
+        return $this->metaapi_account_id_encrypted
+            ? decrypt($this->metaapi_account_id_encrypted)
+            : null;
+    }
+
+    /**
      * Get the broker label
      */
     public function getBrokerLabel(): string
@@ -74,6 +100,8 @@ class User extends Authenticatable
             'binance' => 'Binance',
             'bybit' => 'Bybit',
             'deribit' => 'Deribit',
+            'alpaca' => 'Alpaca',
+            'hfm' => 'HFM',
         ];
 
         return $labels[$this->broker] ?? ucfirst($this->broker);
